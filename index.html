@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A research-led speech emotion recognition studio using Mel-spectrograms and EfficientNetB0.">
+  <meta name="theme-color" content="#171816"><title>VocalSense — The Human Signal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-symbol">V<span>.</span></span><span>VOCALSENSE<small>THE HUMAN SIGNAL</small></span></a>
+    <nav aria-label="Main navigation"><a href="#studio">Studio</a><a href="#method">Method</a><a href="#research">Research notes</a></nav>
+    <a class="nav-cta" href="#studio">OPEN THE STUDIO <span>↗</span></a>
+  </header>
+  <main id="home">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <div class="kicker"><span class="kicker-line"></span> SPEECH EMOTION RECOGNITION / 01—06</div>
+        <p class="hero-index">AN AUDIO INTELLIGENCE PROJECT BY TUNGANA RUSHI</p>
+        <h1>There is more<br>to a voice than<br><em>what it says.</em></h1>
+        <p class="hero-lede">A closer listen to the human signal. Explore how vocal expression can be translated into measurable patterns using Mel-spectrograms and EfficientNetB0.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#studio">Analyze a voice <span>↗</span></a><a class="quiet-link" href="#method">Discover the method <span>↓</span></a></div>
+        <div class="hero-foot"><span>DEEP LEARNING</span><span>·</span><span>AUDIO FEATURE EXTRACTION</span><span>·</span><span>TRANSFER LEARNING</span></div>
+      </div>
+      <div class="hero-art" aria-label="A realistic animated studio microphone rendered in 3D">
+        <div class="art-caption art-caption-top"><span>FIG. 01</span><span>VOICE / INSTRUMENT STUDY</span></div>
+        <canvas id="micScene"></canvas>
+        <div class="art-caption art-caption-bottom"><span>CAPSULE / CONDENSER</span><span>3D STUDY · LIVE</span></div>
+        <div class="art-stamp">LISTEN<br><b>CLOSELY</b></div>
+      </div>
+    </section>
+
+    <section class="fact-rail shell" aria-label="Project facts">
+      <div><small>CLASSIFICATION</small><strong>06 <i>emotions</i></strong></div>
+      <div><small>FEATURE IMAGE</small><strong>224 × 224 <i>RGB</i></strong></div>
+      <div><small>BACKBONE</small><strong>EfficientNetB0</strong></div>
+      <div><small>REPORTED TEST ACCURACY</small><strong>93.42<sup>%*</sup></strong></div>
+      <p>*Value reported in the supplied training notebook; live results depend on the deployed trained model.</p>
+    </section>
+
+    <section class="emotion-index shell">
+      <div class="section-kicker">THE EMOTIONAL RANGE <span>01—06</span></div>
+      <div class="emotion-grid">
+        <article><b>01</b><span class="emotion-mark mark-anger">A</span><div><h3>Angry</h3><p>Intensity · tension · force</p></div></article>
+        <article><b>02</b><span class="emotion-mark mark-disgust">D</span><div><h3>Disgust</h3><p>Rejection · aversion · strain</p></div></article>
+        <article><b>03</b><span class="emotion-mark mark-fear">F</span><div><h3>Fear</h3><p>Uncertainty · alertness · tremor</p></div></article>
+        <article><b>04</b><span class="emotion-mark mark-happy">H</span><div><h3>Happy</h3><p>Lift · energy · openness</p></div></article>
+        <article><b>05</b><span class="emotion-mark mark-sad">S</span><div><h3>Sad</h3><p>Low energy · softness · weight</p></div></article>
+        <article><b>06</b><span class="emotion-mark mark-neutral">N</span><div><h3>Neutral</h3><p>Evenness · balance · control</p></div></article>
+      </div>
+    </section>
+
+    <section class="studio-section" id="studio">
+      <div class="shell">
+        <div class="studio-heading"><div><div class="section-kicker">THE LISTENING ROOM <span>LIVE ANALYSIS</span></div><h2>Put a voice<br><em>under the lens.</em></h2><p>Upload a recording or capture a short voice sample. The analysis service returns the predicted emotion and class probabilities.</p></div><div class="service-status" id="serviceStatus"><i></i><span>Checking inference service…</span></div></div>
+        <div class="studio-grid">
+          <section class="capture-card">
+            <div class="card-topline"><span>01 / INPUT SOURCE</span><span>WAV · MP3 · OGG · M4A · FLAC</span></div>
+            <label class="dropzone" id="dropzone" for="audioFile"><input id="audioFile" type="file" accept="audio/*,.wav,.mp3,.ogg,.m4a,.flac"><span class="drop-symbol">＋</span><strong>Drop an audio file here</strong><span>or <u>browse your files</u></span><small>Best with a clear 2–8 second speech sample · 15 MB maximum</small></label>
+            <div class="selected-file" id="selectedFile" hidden><span class="file-icon">♫</span><div><strong id="fileName">audio.wav</strong><small id="fileSize"></small></div><button class="remove-file" id="removeFile" aria-label="Remove audio">×</button></div>
+            <audio id="audioPreview" controls hidden></audio>
+            <canvas id="audioWave" class="audio-wave" height="84" aria-label="Audio waveform preview"></canvas>
+            <div class="capture-actions"><button class="button button-outline" id="recordButton" type="button"><span class="record-dot"></span> Record voice</button><span id="recordTimer" class="record-timer">00:00</span><button class="text-button" id="clearRecording" type="button" hidden>Discard recording</button></div>
+            <button class="button button-copper analyze-button" id="analyzeButton" disabled>Analyze emotion <span>↗</span></button>
+            <p class="privacy-note">Audio is sent to the configured inference service for processing. Do not upload private or sensitive recordings.</p>
+            <div class="error-box" id="errorBox" role="alert" hidden></div>
+          </section>
+          <section class="result-card" id="resultPanel">
+            <div class="card-topline"><span>02 / INTERPRETATION</span><span class="result-live">MODEL OUTPUT</span></div>
+            <div class="result-empty" id="resultEmpty"><div class="result-orbit"><span></span><i></i><b></b></div><p class="result-overline">WAITING FOR A SIGNAL</p><h3>Your reading<br>will appear here.</h3><p class="result-description">Once the model receives your audio, its leading emotion and probability distribution will be presented here.</p><div class="result-tags"><span>MEL-SPECTROGRAM</span><span>EFFICIENTNETB0</span><span>SOFTMAX</span></div></div>
+            <div class="result-content" id="resultContent" hidden><div class="result-kicker">MODEL INTERPRETATION</div><div class="result-emotion" id="resultEmoji">◌</div><div class="result-label">PREDICTED EMOTION</div><h3 id="predictedEmotion">Happy</h3><p id="confidenceText">Confidence —</p><div class="confidence-list" id="confidenceList"></div><div class="result-footer"><span>BACKBONE / EFFICIENTNETB0</span><span id="durationText"></span></div></div>
+            <div class="loading-state" id="loadingState" hidden><div class="loader"></div><h3>Reading the signal…</h3><p>Preparing audio features and waiting for model inference.</p></div>
+          </section>
+        </div>
+        <div class="studio-note"><span>NOTE / 01</span><p>This interface does not infer emotion until a trained model is connected. The frontend, Java API and Python inference service must all be available for a live result.</p></div>
+      </div>
+    </section>
+
+    <section class="method-section shell" id="method">
+      <div class="method-intro"><div class="section-kicker">THE METHOD <span>FROM WAVEFORM TO CLASS</span></div><h2>Sound becomes<br><em>a visual language.</em></h2><p>The project converts a speech signal into a time–frequency representation before classification. The model learns patterns in the Mel-spectrogram image through transfer learning.</p></div>
+      <div class="method-list">
+        <article><span>01</span><div><h3>Signal preparation</h3><p>Audio loading, duration handling, normalization and consistent sampling prepare each recording.</p></div><small>LIBROSA</small></article>
+        <article><span>02</span><div><h3>Mel-spectrogram</h3><p>128 Mel filters map the signal into a perceptual time–frequency image, resized to 224 × 224.</p></div><small>128 FILTERS</small></article>
+        <article><span>03</span><div><h3>Feature learning</h3><p>EfficientNetB0 uses ImageNet transfer learning, with deeper layers fine-tuned for emotion features.</p></div><small>TRANSFER LEARNING</small></article>
+        <article><span>04</span><div><h3>Emotion probabilities</h3><p>A six-class softmax output returns the predicted emotion and the probability distribution.</p></div><small>SOFTMAX</small></article>
+      </div>
+    </section>
+
+    <section class="research-section" id="research"><div class="shell research-grid"><div><div class="section-kicker">RESEARCH NOTES <span>PROJECT RECORD</span></div><h2>A technical study<br>of the <em>human voice.</em></h2></div><div class="research-copy"><p>Speech Emotion Recognition explores how vocal expression can support more responsive human–computer interaction. This implementation focuses on six emotion classes and a deep learning pipeline based on Mel-spectrogram features and EfficientNetB0.</p><div class="research-data"><div><small>FEATURE REPRESENTATION</small><strong>Mel-spectrogram</strong></div><div><small>IMAGE INPUT</small><strong>224 × 224 × 3</strong></div><div><small>CLASSIFIER</small><strong>EfficientNetB0</strong></div><div><small>PROJECT AUTHOR</small><strong>Tungana Rushi</strong></div></div></div></div></section>
+  </main>
+  <footer class="footer shell"><a class="brand" href="#home"><span class="brand-symbol">V<span>.</span></span><span>VOCALSENSE<small>THE HUMAN SIGNAL</small></span></a><span>SPEECH EMOTION ANALYSIS USING DEEP LEARNING</span><span>© <span id="year"></span> TUNGANA RUSHI</span></footer>
+  <script src="/config.js"></script><script src="/app.js"></script><script type="module" src="/scene.js"></script>
+</body></html>
