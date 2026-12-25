@@ -6,6 +6,9 @@
 **Model:** EfficientNetB0 transfer learning  
 **Emotion classes:** Angry, Disgust, Fear, Happy, Neutral, Sad
 
+
+
+Live Preview Link :  https://vocalsense-speech-emotion-recogniti.vercel.app/
 ## Frontend package
 
 This package contains the redesigned VocalSense frontend and this README. The visual direction uses an editorial audio-instrument aesthetic: warm paper, charcoal, muted copper and restrained typography. The hero includes a detailed procedural Three.js microphone scene, while the analysis area supports audio selection, preview and recording controls.
